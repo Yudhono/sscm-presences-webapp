@@ -1,0 +1,105 @@
+{
+  "route": "GET /presensi-api/link",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "children link",
+      "auth": "children",
+      "request": {
+        "method": "GET",
+        "path": "/link"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "kind": "children",
+        "session": {
+          "id": 12,
+          "date": "2026-12-22",
+          "location": {
+            "name": "Pos A",
+            "slug": "pos-a"
+          }
+        },
+        "person_in_charge": {
+          "name": "Dewi"
+        },
+        "expires_at": "2026-12-22T13:00:00Z"
+      }
+    },
+    {
+      "name": "board link",
+      "auth": "board",
+      "request": {
+        "method": "GET",
+        "path": "/link"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "kind": "board",
+        "session": {
+          "id": 12,
+          "date": "2026-12-22",
+          "location": {
+            "name": "Pos A",
+            "slug": "pos-a"
+          }
+        },
+        "person_in_charge": null,
+        "expires_at": "2026-12-22T13:00:00Z"
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "GET",
+        "path": "/link"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    },
+    {
+      "name": "no link",
+      "auth": "none",
+      "request": {
+        "method": "GET",
+        "path": "/link"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    },
+    {
+      "name": "too many requests",
+      "auth": "children",
+      "request": {
+        "method": "GET",
+        "path": "/link"
+      },
+      "setup": "link_rate_limited",
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "*"
+      },
+      "response": {
+        "error": "too_many_requests"
+      }
+    }
+  ]
+}

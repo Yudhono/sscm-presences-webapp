@@ -1,0 +1,154 @@
+{
+  "route": "POST /presensi-api/volunteer",
+  "note": "Placeholders in the path are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "valid submission",
+      "auth": "none",
+      "request": {
+        "method": "POST",
+        "path": "/volunteer",
+        "body": {
+          "location": "pos-a",
+          "attendance_date": "2026-12-22",
+          "name": "Budi Santoso",
+          "contact": "081234567890",
+          "status": "MAHASISWA",
+          "instance": "Universitas Brawijaya",
+          "faculty_or_organitation": "Teknik Sipil",
+          "participant_type": "Volunteer",
+          "intention": "event_volunteer",
+          "intention_desc": "",
+          "website": ""
+        }
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "name": "duplicate submission",
+      "auth": "none",
+      "request": {
+        "method": "POST",
+        "path": "/volunteer",
+        "body": {
+          "location": "pos-a",
+          "attendance_date": "2026-12-22",
+          "name": "Budi Santoso",
+          "contact": "081234567890",
+          "status": "MAHASISWA",
+          "instance": "Universitas Brawijaya",
+          "faculty_or_organitation": "Teknik Sipil",
+          "participant_type": "Volunteer",
+          "intention": "event_volunteer",
+          "intention_desc": "",
+          "website": ""
+        }
+      },
+      "setup": "volunteer_exists",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "name": "filled honeypot",
+      "auth": "none",
+      "request": {
+        "method": "POST",
+        "path": "/volunteer",
+        "body": {
+          "location": "pos-a",
+          "attendance_date": "2026-12-22",
+          "name": "Budi Santoso",
+          "contact": "081234567890",
+          "status": "MAHASISWA",
+          "instance": "Universitas Brawijaya",
+          "faculty_or_organitation": "Teknik Sipil",
+          "participant_type": "Volunteer",
+          "intention": "event_volunteer",
+          "intention_desc": "",
+          "website": "http://spam.example"
+        }
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "ok": true
+      }
+    },
+    {
+      "name": "validation errors",
+      "auth": "none",
+      "request": {
+        "method": "POST",
+        "path": "/volunteer",
+        "body": {
+          "location": "pos-a",
+          "attendance_date": "2026-12-22",
+          "name": "Bu",
+          "contact": "081234567890",
+          "status": "MAHASISWA",
+          "instance": "Universitas Brawijaya",
+          "faculty_or_organitation": "Teknik Sipil",
+          "participant_type": "Volunteer",
+          "intention": "event_volunteer",
+          "intention_desc": "",
+          "website": ""
+        }
+      },
+      "status": 422,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "message": "Nama terlalu pendek (minimal 3 karakter).",
+        "errors": {
+          "name": [
+            "Nama terlalu pendek (minimal 3 karakter)."
+          ]
+        }
+      }
+    },
+    {
+      "name": "too many requests",
+      "auth": "none",
+      "request": {
+        "method": "POST",
+        "path": "/volunteer",
+        "body": {
+          "location": "pos-a",
+          "attendance_date": "2026-12-22",
+          "name": "Budi Santoso",
+          "contact": "081234567890",
+          "status": "MAHASISWA",
+          "instance": "Universitas Brawijaya",
+          "faculty_or_organitation": "Teknik Sipil",
+          "participant_type": "Volunteer",
+          "intention": "event_volunteer",
+          "intention_desc": "",
+          "website": ""
+        }
+      },
+      "setup": "volunteer_rate_limited",
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "*"
+      },
+      "response": {
+        "error": "too_many_requests"
+      }
+    }
+  ]
+}

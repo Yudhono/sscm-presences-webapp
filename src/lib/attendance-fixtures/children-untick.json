@@ -1,0 +1,91 @@
+{
+  "route": "DELETE /presensi-api/sessions/{session}/children/{child}",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {visitorChild}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types. A child of another location is answered with only id and present (no name), see {visitorChild}, and only after this link searched for that child; before that the answer is the same not_on_list as for an unknown id.",
+  "cases": [
+    {
+      "name": "untick",
+      "auth": "children",
+      "request": {
+        "method": "DELETE",
+        "path": "/sessions/{session}/children/{child}"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "child": {
+          "id": 5,
+          "name": "Rina",
+          "needs_review": false,
+          "present": false
+        }
+      }
+    },
+    {
+      "name": "untick a child of another location",
+      "auth": "children",
+      "setup": "other_location_child",
+      "request": {
+        "method": "DELETE",
+        "path": "/sessions/{session}/children/{visitorChild}"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "child": {
+          "id": 9,
+          "present": false
+        }
+      }
+    },
+    {
+      "name": "child of another location that this link did not search for",
+      "auth": "children",
+      "setup": "other_location_child_unsearched",
+      "request": {
+        "method": "DELETE",
+        "path": "/sessions/{session}/children/{visitorChild}"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "not_on_list"
+      }
+    },
+    {
+      "name": "child not on the list",
+      "auth": "children",
+      "request": {
+        "method": "DELETE",
+        "path": "/sessions/{session}/children/{inactiveChild}"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "not_on_list"
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "DELETE",
+        "path": "/sessions/{session}/children/{child}"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    }
+  ]
+}
