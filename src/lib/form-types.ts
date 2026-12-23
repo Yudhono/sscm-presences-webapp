@@ -1,6 +1,6 @@
 export type IFormInput = {
-  created_at: string;
   event_date: string;
+  location: string;
   name: string;
   contact: string;
   status: string;

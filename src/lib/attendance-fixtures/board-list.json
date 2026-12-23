@@ -1,0 +1,57 @@
+{
+  "route": "GET /presensi-api/sessions/{session}/board",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "members",
+      "auth": "board",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/board"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "members": [
+          {
+            "id": 3,
+            "name": "Dewi",
+            "present": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "children link refused",
+      "auth": "children",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/board"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/board"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "route": "GET /presensi-api/sessions/{session}/children/search?q=rin",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "results",
+      "auth": "children",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/children/search?q=visitor"
+      },
+      "setup": "visitor",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "results": [
+          {
+            "id": 9,
+            "name": "Rina Visitor",
+            "location": "Pos B",
+            "present": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "query too short",
+      "auth": "children",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/children/search?q=ri"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "results": []
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "GET",
+        "path": "/sessions/{session}/children/search?q=visitor"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    }
+  ]
+}

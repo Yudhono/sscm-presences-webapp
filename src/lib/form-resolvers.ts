@@ -48,8 +48,8 @@ const conditionalMinLength =
   };
 
 const validations: Record<keyof IFormInput, ValidationRule<IFormInput>[]> = {
-  created_at: [],
   event_date: [required("event_date", "tanggal kegiatan wajib diisi")],
+  location: [required("location", "lokasi wajib dipilih")],
   name: [
     required("name", "Nama Lengkap wajib diisi"),
     minLength("name", 2, "nama lengkap wajib lebih dari 2 karakter"),

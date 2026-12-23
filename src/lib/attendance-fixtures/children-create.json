@@ -1,0 +1,123 @@
+{
+  "route": "POST /presensi-api/sessions/{session}/children",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "new child",
+      "auth": "children",
+      "request": {
+        "method": "POST",
+        "path": "/sessions/{session}/children",
+        "body": {
+          "name": "Budi"
+        }
+      },
+      "status": 201,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "child": {
+          "id": 5,
+          "name": "Budi",
+          "needs_review": true,
+          "present": true
+        },
+        "existing": false,
+        "reactivated": false
+      }
+    },
+    {
+      "name": "active namesake",
+      "auth": "children",
+      "request": {
+        "method": "POST",
+        "path": "/sessions/{session}/children",
+        "body": {
+          "name": "rina"
+        }
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "child": {
+          "id": 5,
+          "name": "Rina",
+          "needs_review": false,
+          "present": false
+        },
+        "existing": true,
+        "reactivated": false
+      }
+    },
+    {
+      "name": "inactive namesake",
+      "auth": "children",
+      "request": {
+        "method": "POST",
+        "path": "/sessions/{session}/children",
+        "body": {
+          "name": "Sari"
+        }
+      },
+      "setup": "inactive_namesake",
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "child": {
+          "id": 5,
+          "name": "Sari",
+          "needs_review": true,
+          "present": true
+        },
+        "existing": true,
+        "reactivated": true
+      }
+    },
+    {
+      "name": "name too short",
+      "auth": "children",
+      "request": {
+        "method": "POST",
+        "path": "/sessions/{session}/children",
+        "body": {
+          "name": ""
+        }
+      },
+      "status": 422,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "message": "Isi nama adik, minimal dua huruf.",
+        "errors": {
+          "name": [
+            "Isi nama adik, minimal dua huruf."
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "POST",
+        "path": "/sessions/{session}/children",
+        "body": {
+          "name": "Budi"
+        }
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    }
+  ]
+}

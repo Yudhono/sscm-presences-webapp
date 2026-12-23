@@ -1,0 +1,43 @@
+{
+  "route": "GET /presensi-api/locations",
+  "note": "Placeholders in the path are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "active locations",
+      "auth": "none",
+      "request": {
+        "method": "GET",
+        "path": "/locations"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "max-age=60"
+      },
+      "response": {
+        "locations": [
+          {
+            "name": "Pos A",
+            "slug": "pos-a"
+          }
+        ]
+      }
+    },
+    {
+      "name": "too many requests",
+      "auth": "none",
+      "request": {
+        "method": "GET",
+        "path": "/locations"
+      },
+      "setup": "address_rate_limited",
+      "status": 429,
+      "headers": {
+        "Cache-Control": "no-store",
+        "Retry-After": "*"
+      },
+      "response": {
+        "error": "too_many_requests"
+      }
+    }
+  ]
+}

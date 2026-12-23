@@ -1,0 +1,71 @@
+{
+  "route": "PUT /presensi-api/sessions/{session}/board/{user}",
+  "note": "Placeholders in the path ({session}, {child}, {inactiveChild}, {user}, {noRoleUser}, {izinUser}) are filled by the contract test. Values in responses are examples; the test compares keys and value types.",
+  "cases": [
+    {
+      "name": "check in",
+      "auth": "board",
+      "request": {
+        "method": "PUT",
+        "path": "/sessions/{session}/board/{user}"
+      },
+      "status": 200,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "member": {
+          "id": 3,
+          "name": "Dewi",
+          "present": true
+        }
+      }
+    },
+    {
+      "name": "user not on the list",
+      "auth": "board",
+      "request": {
+        "method": "PUT",
+        "path": "/sessions/{session}/board/{noRoleUser}"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "not_on_list"
+      }
+    },
+    {
+      "name": "coordinator only",
+      "auth": "board",
+      "request": {
+        "method": "PUT",
+        "path": "/sessions/{session}/board/{izinUser}"
+      },
+      "setup": "izin_mark",
+      "status": 409,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "coordinator_only"
+      }
+    },
+    {
+      "name": "unknown link",
+      "auth": "bad",
+      "request": {
+        "method": "PUT",
+        "path": "/sessions/{session}/board/{user}"
+      },
+      "status": 404,
+      "headers": {
+        "Cache-Control": "no-store"
+      },
+      "response": {
+        "error": "link_invalid"
+      }
+    }
+  ]
+}
